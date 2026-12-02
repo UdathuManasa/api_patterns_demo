@@ -30,7 +30,8 @@ def main():
 
     print(
         f"Placed order {order_id} -- "
-        f"tracking with {mode.upper()} polling\n"
+        f"tracking with {mode.upper()} polling --"
+        f"Milli seconds {interval_ms}\n"
     )
 
     requests_count = 0
