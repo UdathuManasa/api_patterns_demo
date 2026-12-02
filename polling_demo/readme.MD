@@ -1377,3 +1377,20 @@ Also remember:
 ---
 
 **End of Exercise 02 — Short Polling vs Long Polling**
+
+## Does the connection always remain open?
+Not necessarily.
+
+There are some important network considerations:
+- TCP: Usually remains established while the request is pending.
+- HTTP/1.1: The connection can be reused for subsequent requests if keep-alive is enabled.
+- HTTP/2: Multiple HTTP streams can share one TCP connection.
+- Reverse proxy/load balancer: May close a request if its configured timeout is shorter than your long-poll timeout.
+- Network failure: The connection can drop before the response arrives.
+For example, if your long-poll timeout is 30 seconds but your reverse proxy has a 15-second timeout, the proxy might terminate the request first.
+## Important distinction: Long polling vs WebSockets
+Feature	             Long polling	                         WebSocket
+Connection	    HTTP request remains pending	    Persistent upgraded connection
+Communication	Client requests, server responds	Both sides can send messages
+Server update	Response completes request	         Server sends a message
+After update	Client sends another request	      Connection remains open
